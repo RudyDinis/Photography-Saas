@@ -1,0 +1,76 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+header {
+    background-color: #faf8f5;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 88px;
+    border-bottom: 1px solid #e7e2da;
+}
+
+nav span {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 36px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul .link {
+    font-size: 15px;
+    font-weight: 500;
+    color: #44403c;
+    cursor: pointer;
+}
+
+nav ul .link:hover {
+    color: #b4401a;
+}
+
+nav .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 20px;
+    min-height: 44px;
+    font: 600 15px Inter, sans-serif;
+    background: #b4401a;
+    color: #ffffff;
+    line-height: 1;
+    transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+    cursor: pointer;
+}
+
+nav .btn:hover {
+    background: #9a3515;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(180, 64, 26, .28);
+}
+
+nav .btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+nav .btn:focus-visible {
+  outline: 3px solid #f0b79f;
+  outline-offset: 2px;
+}
