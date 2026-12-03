@@ -1,0 +1,37 @@
+<div class="dash-page">
+  <header class="page-heading heading-with-actions">
+    <div>
+      <h1>Galeries</h1>
+      <p>{{ data.stats().activeGalleries }} actives</p>
+    </div>
+    <a class="button button-primary" routerLink="/dashboard/galleries/new">Nouvelle galerie</a>
+  </header>
+  <section class="gallery-grid">
+    @for (gallery of data.galleries(); track gallery.id) {
+      <a class="gallery-card" [routerLink]="['/dashboard/galleries', gallery.id]">
+        <span class="gallery-cover" [style.backgroundColor]="gallery.color"></span>
+        <strong>{{ gallery.name }}</strong>
+        <span class="gallery-info">
+          {{ gallery.photoCount }} photos
+          @if (gallery.views !== undefined) {
+            · {{ gallery.views }} vues
+          }
+          @if (gallery.expiresInDays !== undefined) {
+            · expire dans {{ gallery.expiresInDays }} j
+          }
+          @if (gallery.status === 'Expirée') {
+            · expirée
+          }
+        </span>
+        <span
+          class="badge"
+          [class.badge-green]="gallery.status === 'Active'"
+          [class.badge-amber]="gallery.status === 'Expire bientôt'"
+          [class.badge-red]="gallery.status === 'Expirée'"
+          [class.badge-neutral]="gallery.status === 'Brouillon'"
+          >{{ gallery.status }}</span
+        >
+      </a>
+    }
+  </section>
+</div>

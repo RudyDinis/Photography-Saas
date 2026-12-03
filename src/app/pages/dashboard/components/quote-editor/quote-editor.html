@@ -1,0 +1,79 @@
+<div class="dash-page">
+  <header class="page-heading heading-with-actions">
+    <div>
+      <h1>D-2026-014</h1>
+      <p>{{ client }} · Brouillon</p>
+    </div>
+    <div class="page-actions">
+      <button class="button button-secondary" type="button">Aperçu PDF</button>
+      <button
+        class="button button-primary"
+        type="button"
+        (click)="sendQuote()"
+        [disabled]="quoteSent"
+      >
+        Envoyer
+      </button>
+    </div>
+  </header>
+  <section class="quote-layout">
+    <div class="panel quote-lines">
+      <div class="quote-table-head">
+        <span>Prestation</span><span>Qté</span><span>Prix</span><span>Total</span><span></span>
+      </div>
+      @for (line of data.quoteLines(); track $index; let i = $index) {
+        <div class="quote-line">
+          <input
+            aria-label="Nom de la prestation"
+            [(ngModel)]="line.name"
+            [name]="'line-name-' + i"
+            placeholder="Prestation"
+          />
+          <input
+            aria-label="Quantité"
+            type="number"
+            min="1"
+            [(ngModel)]="line.quantity"
+            [name]="'line-quantity-' + i"
+          />
+          <label class="price-input"
+            ><span class="visually-hidden">Prix unitaire</span
+            ><input type="number" min="0" [(ngModel)]="line.price" [name]="'line-price-' + i" />
+            €</label
+          >
+          <span>{{ formatEuro(line.quantity * line.price) }}</span>
+          <button
+            class="icon-button"
+            type="button"
+            aria-label="Supprimer la ligne"
+            (click)="removeQuoteLine(i)"
+          >
+            ×
+          </button>
+        </div>
+      }
+      <button class="button button-secondary add-line" type="button" (click)="addQuoteLine()">
+        + Ajouter une ligne
+      </button>
+    </div>
+    <form class="panel settings-panel quote-summary" (ngSubmit)="sendQuote()">
+      <h2>Résumé</h2>
+      <label>Client<input name="client" [(ngModel)]="client" /></label>
+      <div class="summary-total">
+        <span>Total HT</span><strong>{{ formatEuro(quoteTotal) }}</strong>
+      </div>
+      <p>TVA non applicable, art. 293 B du CGI</p>
+      <label>Valable jusqu’au<input type="date" name="validUntil" value="2026-12-12" /></label>
+      <label
+        >Acompte<select name="deposit">
+          <option>30 %</option>
+          <option>50 %</option>
+          <option>0 %</option>
+        </select></label
+      >
+      @if (quoteSent) {
+        <p class="form-confirmation" role="status">Le devis a été ajouté à la liste.</p>
+      }
+    </form>
+  </section>
+</div>

@@ -1,0 +1,18 @@
+<div class="dash-page">
+  <header class="page-heading">
+    <h1>Nouvelle galerie</h1>
+    <p>Créez une galerie et ajoutez vos photos ensuite.</p>
+  </header>
+  <form class="panel settings-panel accounting-panel" (ngSubmit)="createGallery()">
+    <label>Nom de la galerie<input name="galleryName" [(ngModel)]="galleryName" required /></label>
+    <label
+      >Expiration
+      <select name="expirationMonths" [(ngModel)]="expirationMonths">
+        <option [ngValue]="12">12 mois</option>
+        <option [ngValue]="6">6 mois</option>
+        <option [ngValue]="3">3 mois</option>
+      </select>
+    </label>
+    <button class="button button-primary" type="submit">Créer la galerie</button>
+  </form>
+</div>

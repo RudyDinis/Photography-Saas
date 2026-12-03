@@ -1,0 +1,72 @@
+<div class="dash-page">
+  <header class="page-heading heading-with-actions">
+    <div>
+      <h1>Ma vitrine</h1>
+      <p>Votre profil public et les galeries visibles sur Découvrir</p>
+    </div>
+    <div class="page-actions">
+      <a class="button button-secondary" routerLink="/discover">Voir ma page publique</a>
+      <button class="button button-primary" type="submit" form="showcase-profile">
+        Enregistrer
+      </button>
+    </div>
+  </header>
+
+  <section class="vitrine-layout">
+    <form id="showcase-profile" class="panel vitrine-profile" (ngSubmit)="save()">
+      <div class="profile-avatar" aria-hidden="true"></div>
+      <label
+        >Nom affiché<input name="displayName" [(ngModel)]="profile.displayName" required
+      /></label>
+      <label>Spécialité<input name="speciality" [(ngModel)]="profile.speciality" /></label>
+      <label>Ville<input name="city" [(ngModel)]="profile.city" /></label>
+      <label
+        >Bio<textarea
+          name="bio"
+          [(ngModel)]="profile.bio"
+          placeholder="Quelques mots sur vous"
+        ></textarea>
+      </label>
+      <label class="checkbox-label">
+        <input
+          type="checkbox"
+          name="acceptsQuoteRequests"
+          [(ngModel)]="profile.acceptsQuoteRequests"
+        />
+        Accepter les demandes de devis
+      </label>
+      @if (saved) {
+        <p class="form-confirmation" role="status">Votre vitrine a été enregistrée.</p>
+      }
+    </form>
+
+    <section class="panel vitrine-galleries">
+      <h2>Galeries à publier</h2>
+      @for (gallery of data.galleries(); track gallery.id) {
+        <div class="published-gallery-row">
+          <span class="published-gallery-cover" [style.backgroundColor]="gallery.color"></span>
+          <div class="published-gallery-info">
+            <strong>{{ gallery.name }}</strong>
+            <span>{{ gallery.category ?? 'Galerie' }} · {{ gallery.photoCount }} photos</span>
+          </div>
+          <span class="gallery-favorites" aria-label="Favoris choisis"
+            >♥ {{ gallery.favorites ?? 0 }}</span
+          >
+          <label class="switch-control">
+            <span class="visually-hidden">Publier {{ gallery.name }}</span>
+            <input
+              type="checkbox"
+              [name]="'publish-' + gallery.id"
+              [ngModel]="gallery.showInShowcase ?? false"
+              (ngModelChange)="setGalleryVisibility(gallery, $event)"
+            />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+      }
+      <p class="private-note">
+        Les galeries privées de vos clients ne sont jamais publiées sans votre accord.
+      </p>
+    </section>
+  </section>
+</div>

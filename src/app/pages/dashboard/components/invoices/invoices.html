@@ -1,0 +1,77 @@
+<div class="dash-page">
+  <header class="page-heading heading-with-actions">
+    <div>
+      <h1>Factures</h1>
+      <p>Numérotation continue automatique</p>
+    </div>
+    <button class="button button-primary" type="button" (click)="showAddForm = !showAddForm">
+      Nouvelle facture
+    </button>
+  </header>
+  @if (showAddForm) {
+    <form #invoiceForm="ngForm" class="panel client-form" (ngSubmit)="addInvoice(invoiceForm)">
+      <label>Client<input name="invoiceClient" [(ngModel)]="newInvoice.client" required /></label>
+      <label
+        >Montant<input
+          name="invoiceAmount"
+          type="number"
+          min="0"
+          [(ngModel)]="newInvoice.amount"
+          required
+      /></label>
+      <label>Échéance<input name="invoiceDue" [(ngModel)]="newInvoice.due" required /></label>
+      <div class="page-actions">
+        <button
+          class="button button-primary"
+          type="submit"
+          (click)="$event.preventDefault(); addInvoice(invoiceForm)"
+        >
+          Ajouter la facture
+        </button>
+      </div>
+    </form>
+  }
+  <section class="stat-grid invoice-stats">
+    <article class="stat-card">
+      <span>Payées ce mois</span><strong>{{ formatEuro(data.stats().paidThisMonth) }}</strong>
+    </article>
+    <article class="stat-card">
+      <span>En attente</span><strong>{{ formatEuro(data.stats().toCollect) }}</strong>
+    </article>
+    <article class="stat-card">
+      <span>En retard</span><strong>{{ formatEuro(data.stats().invoicesOverdue) }}</strong>
+    </article>
+  </section>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Numéro</th>
+          <th>Client</th>
+          <th>Montant</th>
+          <th>Échéance</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (invoice of data.invoices(); track invoice.id) {
+          <tr>
+            <td>{{ invoice.number }}</td>
+            <td>{{ invoice.client }}</td>
+            <td>{{ formatEuro(invoice.amount) }}</td>
+            <td>{{ invoice.due }}</td>
+            <td>
+              <span
+                class="badge"
+                [class.badge-red]="invoice.status === 'En retard'"
+                [class.badge-amber]="invoice.status === 'Envoyée'"
+                [class.badge-green]="invoice.status === 'Payée'"
+                >{{ invoice.status }}</span
+              >
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

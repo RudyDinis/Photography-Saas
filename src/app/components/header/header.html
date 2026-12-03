@@ -1,12 +1,33 @@
 <header>
-    <nav class="nav">
-        <a class="brand" routerLink="/" aria-label="Accueil">{{title()}}</a>
-        <ul>
-            <li><a routerLink="/features" routerLinkActive="active" ariaCurrentWhenActive="page">Fonctionnalités</a></li>
-            <li><a routerLink="/pricing" routerLinkActive="active" ariaCurrentWhenActive="page">Tarifs</a></li>
-            <li><a routerLink="/faq" routerLinkActive="active" ariaCurrentWhenActive="page">FAQ</a></li>
-            <li><a routerLink="/login" routerLinkActive="active" ariaCurrentWhenActive="page">Connexion</a></li>
-            <li><a class="trial-button" routerLink="/signup" routerLinkActive="active" ariaCurrentWhenActive="page">Essai gratuit</a></li>
-        </ul>
-    </nav>
+  <nav class="nav">
+    <a class="brand" routerLink="/" aria-label="Accueil">{{ title() }}</a>
+    <ul>
+      <li>
+        <a routerLink="/features" routerLinkActive="active" ariaCurrentWhenActive="page"
+          >Fonctionnalités</a
+        >
+      </li>
+      <li>
+        <a routerLink="/discover" routerLinkActive="active" ariaCurrentWhenActive="page"
+          >Découvrir</a
+        >
+      </li>
+      <li>
+        <a routerLink="/pricing" routerLinkActive="active" ariaCurrentWhenActive="page">Tarifs</a>
+      </li>
+      <li><a routerLink="/faq" routerLinkActive="active" ariaCurrentWhenActive="page">FAQ</a></li>
+      <li>
+        <a routerLink="/login" routerLinkActive="active" ariaCurrentWhenActive="page">Connexion</a>
+      </li>
+      <li>
+        <a
+          class="trial-button"
+          routerLink="/signup"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          >Essai gratuit</a
+        >
+      </li>
+    </ul>
+  </nav>
 </header>

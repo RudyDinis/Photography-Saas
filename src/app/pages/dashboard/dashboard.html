@@ -1,0 +1,57 @@
+<div class="dash-shell">
+  <aside class="dash-sidebar">
+    <a class="dash-brand" routerLink="/">[NOM]</a>
+
+    <nav class="dash-nav" aria-label="Navigation principale">
+      <a routerLink="/dashboard/home" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Tableau de bord</a
+      >
+      <a routerLink="/dashboard/clients" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Clients</a
+      >
+      <a routerLink="/dashboard/projects" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Projets</a
+      >
+      <a routerLink="/dashboard/galleries" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Galeries</a
+      >
+      <a routerLink="/dashboard/quotes" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Devis</a
+      >
+      <a routerLink="/dashboard/invoices" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Factures</a
+      >
+      <a routerLink="/dashboard/accounting" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Export comptable</a
+      >
+      <a routerLink="/dashboard/statistics" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Statistiques</a
+      >
+      <a routerLink="/dashboard/vitrine" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Ma vitrine</a
+      >
+      <a routerLink="/dashboard/settings" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Paramètres</a
+      >
+    </nav>
+
+    <section class="dash-storage" aria-label="Espace de stockage utilisé">
+      <span>Stockage</span>
+      <div class="dash-storage-track">
+        <span
+          [style.width.%]="
+            (data.storage().usedGb / storageCapacity()) * 100
+          "
+        ></span>
+      </div>
+      <div class="dash-storage-footer">
+        <small>{{ data.storage().usedGb }} sur {{ storageCapacity() }} Go</small>
+        <a class="dash-storage-add" routerLink="/dashboard/storage">+ Ajouter</a>
+      </div>
+    </section>
+  </aside>
+
+  <main class="dash-main">
+    <router-outlet></router-outlet>
+  </main>
+</div>

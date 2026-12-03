@@ -1,0 +1,52 @@
+{
+  "photographers": [
+    {
+      "id": "lea-martin",
+      "name": "Léa Martin",
+      "category": "Mariage",
+      "city": "Paris",
+      "favorites": 86,
+      "color": "#c9a98e"
+    },
+    {
+      "id": "tom-girard",
+      "name": "Tom Girard",
+      "category": "Famille",
+      "city": "Nantes",
+      "favorites": 41,
+      "color": "#8c9b8e"
+    },
+    {
+      "id": "ines-roux",
+      "name": "Inès Roux",
+      "category": "Portrait",
+      "city": "Paris",
+      "favorites": 67,
+      "color": "#d9c5a9"
+    },
+    {
+      "id": "studio-nova",
+      "name": "Studio Nova",
+      "category": "Corporate",
+      "city": "Lyon",
+      "favorites": 54,
+      "color": "#7c8e9a"
+    },
+    {
+      "id": "sarah-bernard",
+      "name": "Sarah Bernard",
+      "category": "Mariage",
+      "city": "Bordeaux",
+      "favorites": 142,
+      "color": "#a98162"
+    },
+    {
+      "id": "marc-lepic",
+      "name": "Marc Lepic",
+      "category": "Immobilier",
+      "city": "Lille",
+      "favorites": 23,
+      "color": "#c8cfc4"
+    }
+  ]
+}

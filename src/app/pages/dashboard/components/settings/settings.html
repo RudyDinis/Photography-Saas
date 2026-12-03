@@ -1,0 +1,36 @@
+<div class="dash-page">
+  <header class="page-heading heading-with-actions">
+    <div>
+      <h1>Paramètres</h1>
+      <p>Informations légales utilisées sur vos devis et factures</p>
+    </div>
+    <button class="button button-primary" type="submit" form="business-settings">
+      Enregistrer
+    </button>
+  </header>
+  <form id="business-settings" class="panel business-settings" (ngSubmit)="save()">
+    <label>Raison sociale<input name="businessName" [(ngModel)]="settings.businessName" /></label>
+    <label
+      >SIRET<input
+        name="siret"
+        inputmode="numeric"
+        placeholder="14 chiffres"
+        [(ngModel)]="settings.siret"
+    /></label>
+    <label
+      >Adresse<input name="address" placeholder="Rue, ville" [(ngModel)]="settings.address"
+    /></label>
+    <label
+      >TVA
+      <select name="vat" [(ngModel)]="settings.vat">
+        <option>Non applicable (art. 293 B)</option>
+        <option>TVA applicable</option>
+      </select>
+    </label>
+    <label>IBAN<input name="iban" placeholder="FR76 ..." [(ngModel)]="settings.iban" /></label>
+    <label>Pénalités de retard<input name="lateFees" [(ngModel)]="settings.lateFees" /></label>
+    @if (saved) {
+      <p class="form-confirmation" role="status">Vos informations ont été enregistrées.</p>
+    }
+  </form>
+</div>

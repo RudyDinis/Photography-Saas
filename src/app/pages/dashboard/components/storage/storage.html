@@ -1,0 +1,101 @@
+<div class="dash-page storage-page">
+  <header class="page-heading">
+    <div>
+      <h1>Stockage</h1>
+      <p>Gérez votre espace et ajoutez des Go quand vous en avez besoin.</p>
+    </div>
+  </header>
+
+  <div class="storage-layout">
+    <div class="storage-main-column">
+      <section class="storage-summary">
+        <span class="storage-muted">Espace utilisé</span>
+        <div class="storage-capacity">
+          <strong>{{ data.storage().usedGb }} Go</strong>
+          <span>sur {{ currentCapacity() }} Go</span>
+        </div>
+        <div
+          class="storage-progress"
+          role="progressbar"
+          [attr.aria-valuenow]="data.storage().usedGb"
+          [attr.aria-valuemin]="0"
+          [attr.aria-valuemax]="currentCapacity()"
+          aria-label="Espace de stockage utilisé"
+        >
+          <span [style.width.%]="usagePercent()"></span>
+        </div>
+        <p>{{ availableGb() }} Go disponibles</p>
+      </section>
+
+      <section class="storage-gallery-panel">
+        <h2>Galeries les plus lourdes</h2>
+        @for (gallery of data.storage().largestGalleries; track gallery.name) {
+          <div class="storage-gallery-row">
+            <span>{{ gallery.name }}</span>
+            <span>{{ gallery.sizeGb }} Go</span>
+          </div>
+        }
+        <p class="storage-tip">
+          Astuce : les galeries expirées libèrent de l’espace automatiquement.
+        </p>
+      </section>
+    </div>
+
+    <aside class="storage-side-column">
+      <section class="storage-purchase-card">
+        <h2>Ajouter du stockage</h2>
+        <p>
+          Par tranches de {{ data.storage().packageSizeGb }} Go,
+          {{ data.storage().packageMonthlyPrice }} € par mois chacune.
+        </p>
+
+        <div class="storage-package-selector">
+          <button
+            class="storage-step-button"
+            type="button"
+            aria-label="Retirer une tranche"
+            [disabled]="selectedPackages() <= 1"
+            (click)="changePackageCount(-1)"
+          >
+            −
+          </button>
+          <div class="storage-package-amount">
+            <strong>+{{ selectedStorageGb() }} Go</strong>
+            <span>soit {{ proposedCapacity() }} Go au total</span>
+          </div>
+          <button
+            class="storage-step-button"
+            type="button"
+            aria-label="Ajouter une tranche"
+            (click)="changePackageCount(1)"
+          >
+            +
+          </button>
+        </div>
+
+        <div class="storage-price">
+          <span>Supplément</span>
+          <strong>
+            {{ selectedPackages() * data.storage().packageMonthlyPrice }} € / mois
+          </strong>
+        </div>
+        <button class="button button-primary storage-add-button" type="button" (click)="addStorage()">
+          Ajouter {{ selectedStorageGb() }} Go
+        </button>
+        <small>Facturé au prorata. Résiliable à tout moment.</small>
+        @if (added()) {
+          <p class="storage-confirmation" role="status">
+            {{ selectedStorageGb() }} Go ajoutés. Votre espace est maintenant de
+            {{ currentCapacity() }} Go.
+          </p>
+        }
+      </section>
+
+      <section class="storage-studio-card">
+        <h2>Besoin de beaucoup plus ?</h2>
+        <p>Le plan Studio inclut 500 Go et un domaine personnalisé.</p>
+        <a class="button button-secondary" routerLink="/pricing">Voir le plan Studio</a>
+      </section>
+    </aside>
+  </div>
+</div>

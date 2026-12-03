@@ -1,0 +1,18 @@
+<div class="dash-page">
+  <header class="page-heading">
+    <h1>Export comptable</h1>
+    <p>Un CSV propre pour votre comptable</p>
+  </header>
+  <form class="panel accounting-panel" (ngSubmit)="download()">
+    <label>Période<input type="month" name="exportMonth" [(ngModel)]="exportMonth" /></label>
+    <div class="accounting-summary">
+      <span
+        >Factures <strong>{{ data.invoices().length }}</strong></span
+      >
+      <span
+        >Paiements reçus <strong>{{ formatEuro(data.stats().paidThisMonth) }}</strong></span
+      >
+    </div>
+    <button class="button button-primary" type="submit">Télécharger le CSV</button>
+  </form>
+</div>

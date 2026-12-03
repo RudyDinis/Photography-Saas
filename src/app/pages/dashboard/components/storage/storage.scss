@@ -1,0 +1,192 @@
+.storage-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.95fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.storage-main-column,
+.storage-side-column {
+  display: grid;
+  gap: 20px;
+}
+
+.storage-summary,
+.storage-gallery-panel,
+.storage-purchase-card,
+.storage-studio-card {
+  border: 1px solid #e6ddd4;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.storage-summary {
+  padding: 24px 26px;
+}
+
+.storage-muted,
+.storage-summary > p,
+.storage-gallery-panel > p,
+.storage-purchase-card > p,
+.storage-purchase-card > small,
+.storage-studio-card > p {
+  color: #6d6761;
+}
+
+.storage-capacity {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+
+.storage-capacity strong {
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.storage-progress,
+.dash-storage-track {
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e8e0d8;
+}
+
+.storage-progress {
+  height: 10px;
+}
+
+.storage-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #b9411c;
+}
+
+.storage-summary > p {
+  margin: 8px 0 0;
+}
+
+.storage-gallery-panel {
+  overflow: hidden;
+}
+
+.storage-gallery-panel h2,
+.storage-purchase-card h2,
+.storage-studio-card h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.storage-gallery-panel h2 {
+  padding: 18px 20px 10px;
+}
+
+.storage-gallery-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #e8e0d8;
+}
+
+.storage-gallery-row span:last-child {
+  white-space: nowrap;
+}
+
+.storage-tip {
+  margin: 0;
+  padding: 14px 20px;
+  font-size: 14px;
+}
+
+.storage-purchase-card {
+  padding: 24px 26px;
+  border: 2px solid #c43812;
+}
+
+.storage-purchase-card > p {
+  margin: 4px 0 22px;
+}
+
+.storage-package-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.storage-step-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #d9d0c7;
+  border-radius: 11px;
+  color: #262321;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 20px;
+}
+
+.storage-step-button:disabled {
+  color: #aaa39d;
+  cursor: not-allowed;
+}
+
+.storage-package-amount {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.storage-package-amount strong {
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.storage-package-amount span {
+  color: #6d6761;
+  font-size: 14px;
+}
+
+.storage-price {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0;
+  padding-top: 14px;
+  border-top: 1px solid #e8e0d8;
+}
+
+.storage-add-button {
+  width: 100%;
+}
+
+.storage-purchase-card > small {
+  display: block;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.storage-confirmation {
+  margin: 14px 0 0;
+  color: #2d6d3c;
+  font-size: 14px;
+}
+
+.storage-studio-card {
+  padding: 24px 26px;
+  background: #f1ece5;
+}
+
+.storage-studio-card > p {
+  margin: 8px 0 14px;
+}
+
+@media (max-width: 900px) {
+  .storage-layout {
+    grid-template-columns: 1fr;
+  }
+}

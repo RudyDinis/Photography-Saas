@@ -1,0 +1,73 @@
+<div class="dash-page">
+  @if (draft(); as gallery) {
+    <header class="page-heading heading-with-actions">
+      <div>
+        <h1>{{ gallery.name }}</h1>
+        <p>Galerie · {{ gallery.photoCount }} photos</p>
+      </div>
+      <div class="page-actions">
+        <button class="button button-secondary" type="button">Voir comme le client</button>
+        <button class="button button-primary" type="button">Partager le lien</button>
+      </div>
+    </header>
+    <section class="gallery-editor-layout">
+      <div>
+        <label class="upload-area">
+          <input type="file" accept="image/*" multiple />
+          <strong>Glissez vos photos ici</strong>
+          <span>ou parcourez vos fichiers</span>
+        </label>
+        <div class="photo-grid" aria-label="Aperçu des photos de la galerie">
+          <span></span><span></span><span></span><span></span> <span></span><span></span
+          ><span></span><span></span>
+        </div>
+      </div>
+      <form class="panel settings-panel" (ngSubmit)="save()">
+        <h2>Paramètres</h2>
+        <label
+          >Mot de passe<input
+            type="password"
+            [ngModel]="gallery.password ?? ''"
+            (ngModelChange)="updatePassword($event)"
+            name="password"
+            placeholder="Optionnel"
+        /></label>
+        <label
+          >Expiration
+          <select
+            [ngModel]="gallery.expirationMonths ?? 12"
+            (ngModelChange)="updateExpiration($event)"
+            name="expiration"
+          >
+            <option value="12">12 mois</option>
+            <option value="6">6 mois</option>
+            <option value="3">3 mois</option>
+          </select>
+        </label>
+        <label
+          >Limite de favoris<input
+            type="number"
+            min="0"
+            [ngModel]="gallery.favoriteLimit ?? 30"
+            (ngModelChange)="updateFavoriteLimit($event)"
+            name="favoriteLimit"
+        /></label>
+        <label class="checkbox-label"
+          ><input
+            type="checkbox"
+            [ngModel]="gallery.downloadAllowed ?? true"
+            (ngModelChange)="updateDownloadAllowed($event)"
+            name="downloadAllowed"
+          />
+          Téléchargement autorisé</label
+        >
+        <button class="button button-primary" type="submit">Enregistrer</button>
+        @if (saved) {
+          <p class="form-confirmation" role="status">Paramètres enregistrés.</p>
+        }
+      </form>
+    </section>
+  } @else {
+    <p class="empty-state">Cette galerie est introuvable.</p>
+  }
+</div>

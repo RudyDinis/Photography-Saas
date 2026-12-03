@@ -1,0 +1,75 @@
+<div class="dash-page">
+  <header class="page-heading heading-with-actions">
+    <div>
+      <h1>Bonjour Léa</h1>
+      <p>Voici ce qui demande votre attention aujourd’hui.</p>
+    </div>
+    <div class="page-actions">
+      <a class="button button-secondary" routerLink="/dashboard/quotes/new">Nouveau devis</a>
+      <a class="button button-primary" routerLink="/dashboard/galleries/new">Nouvelle galerie</a>
+    </div>
+  </header>
+
+  <section class="stat-grid" aria-label="Résumé de l'activité">
+    <article class="stat-card">
+      <span>Revenus du mois</span>
+      <strong>{{ formatEuro(data.stats().monthlyRevenue) }}</strong>
+      <small class="positive">+{{ data.stats().revenueChangePercent }} % vs mois dernier</small>
+    </article>
+    <article class="stat-card">
+      <span>À encaisser</span>
+      <strong>{{ formatEuro(data.stats().toCollect) }}</strong>
+      <small>2 factures en attente</small>
+    </article>
+    <article class="stat-card">
+      <span>Devis en attente</span>
+      <strong>{{ data.stats().pendingQuotes }}</strong>
+      <small>1 vu, pas encore signé</small>
+    </article>
+    <article class="stat-card">
+      <span>Galeries actives</span>
+      <strong>{{ data.stats().activeGalleries }}</strong>
+      <small>{{ data.stats().galleriesExpiring }} expirent bientôt</small>
+    </article>
+  </section>
+
+  <section class="home-columns">
+    <article class="panel">
+      <h2>À faire maintenant</h2>
+      @for (task of data.tasks(); track task.label) {
+        <div class="action-row">
+          <span>{{ task.label }}</span>
+          @if (task.url && task.action) {
+            <a class="button button-secondary button-small" [routerLink]="task.url">{{
+              task.action
+            }}</a>
+          } @else if (task.status) {
+            <span
+              class="badge"
+              [class.badge-green]="task.statusType === 'green'"
+              [class.badge-amber]="task.statusType === 'amber'"
+              >{{ task.status }}</span
+            >
+          }
+        </div>
+      }
+    </article>
+    <article class="panel">
+      <h2>Projets en cours</h2>
+      @for (project of data.projects(); track project.id) {
+        <a class="project-row" routerLink="/dashboard/projects">
+          <span>{{ project.name }}</span>
+          <span
+            class="badge"
+            [class.badge-green]="project.status === 'Livré'"
+            [class.badge-amber]="project.status === 'Facturé'"
+            [class.badge-neutral]="
+              project.status === 'Demande' || project.status === 'Devis envoyé'
+            "
+            >{{ project.status }}</span
+          >
+        </a>
+      }
+    </article>
+  </section>
+</div>

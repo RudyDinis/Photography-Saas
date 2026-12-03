@@ -1,0 +1,69 @@
+<div class="dash-page">
+  <header class="page-heading heading-with-actions">
+    <div>
+      <h1>Statistiques</h1>
+      <p>{{ range() }} derniers jours</p>
+    </div>
+    <div class="page-actions">
+      <label class="visually-hidden" for="statistics-range">Période</label>
+      <select
+        id="statistics-range"
+        class="button button-secondary range-select"
+        [ngModel]="range()"
+        (ngModelChange)="range.set($event)"
+      >
+        <option value="7">7 jours</option>
+        <option value="30">30 jours</option>
+        <option value="90">90 jours</option>
+      </select>
+      <button class="button button-secondary" type="button" (click)="export()">Exporter</button>
+    </div>
+  </header>
+
+  <section class="stat-grid" aria-label="Résumé des statistiques">
+    <article class="stat-card">
+      <span>Visites de galeries</span>
+      <strong>{{ period().galleryVisits.toLocaleString('fr-FR') }}</strong>
+      <small class="positive">+{{ period().galleryVisitsChange }} %</small>
+    </article>
+    <article class="stat-card">
+      <span>Téléchargements</span>
+      <strong>{{ period().downloads.toLocaleString('fr-FR') }}</strong>
+      <small class="positive">+{{ period().downloadsChange }} %</small>
+    </article>
+    <article class="stat-card">
+      <span>Favoris choisis</span>
+      <strong>{{ period().favorites.toLocaleString('fr-FR') }}</strong>
+      <small>sur {{ period().favoriteGalleryCount }} galeries</small>
+    </article>
+    <article class="stat-card">
+      <span>Visites de ma vitrine</span>
+      <strong>{{ period().storefrontVisits.toLocaleString('fr-FR') }}</strong>
+      <small class="positive">+{{ period().storefrontVisitsChange }} %</small>
+    </article>
+  </section>
+
+  <section class="statistics-columns">
+    <article class="panel visits-panel">
+      <h2>Visites par jour</h2>
+      <svg
+        class="visits-chart"
+        viewBox="0 0 520 170"
+        role="img"
+        aria-label="Courbe des visites quotidiennes"
+      >
+        <polygon [attr.points]="chartArea()"></polygon>
+        <polyline [attr.points]="chartPoints()"></polyline>
+      </svg>
+    </article>
+    <article class="panel top-galleries-panel">
+      <h2>Galeries les plus vues</h2>
+      @for (gallery of data.analytics().topGalleries; track gallery.name) {
+        <div class="top-gallery-row">
+          <span>{{ gallery.name }}</span
+          ><span>{{ gallery.views }}</span>
+        </div>
+      }
+    </article>
+  </section>
+</div>

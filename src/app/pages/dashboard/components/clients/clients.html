@@ -1,0 +1,74 @@
+<div class="dash-page">
+  <header class="page-heading heading-with-actions">
+    <div>
+      <h1>Clients</h1>
+      <p>{{ data.clients().length }} clients</p>
+    </div>
+    <div class="page-actions">
+      <button class="button button-secondary" type="button" (click)="exportClients()">
+        Exporter
+      </button>
+      <button class="button button-primary" type="button" (click)="showAddForm = !showAddForm">
+        Nouveau client
+      </button>
+    </div>
+  </header>
+
+  @if (showAddForm) {
+    <form #clientForm="ngForm" class="panel client-form" (ngSubmit)="addClient(clientForm)">
+      <label>Nom du client<input name="name" [(ngModel)]="newClient.name" required /></label>
+      <label>Email<input name="email" type="email" email [(ngModel)]="newClient.email" required /></label>
+      <div class="page-actions">
+        <button class="button button-secondary" type="button" (click)="showAddForm = false">
+          Annuler
+        </button>
+        <button
+          class="button button-primary"
+          type="submit"
+          (click)="$event.preventDefault(); addClient(clientForm)"
+        >
+          Ajouter le client
+        </button>
+      </div>
+    </form>
+  }
+
+  <label class="search-field">
+    <span class="visually-hidden">Rechercher un client</span>
+    <input
+      type="search"
+      name="clientSearch"
+      [(ngModel)]="clientSearch"
+      placeholder="Rechercher un client"
+    />
+  </label>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Email</th>
+          <th>Projets</th>
+          <th>Facturé</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (client of filteredClients; track client.id) {
+          <tr>
+            <td>
+              <strong>{{ client.name }}</strong>
+            </td>
+            <td>{{ client.email }}</td>
+            <td>{{ client.projects }}</td>
+            <td>{{ formatEuro(client.billed) }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="empty-state">Aucun client ne correspond à cette recherche.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

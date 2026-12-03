@@ -1,0 +1,55 @@
+<app-header />
+<main class="discover-page">
+  <header class="discover-heading">
+    <h1>Trouvez le photographe qu’il vous faut</h1>
+    <p>Parcourez les galeries publiées par des photographes indépendants.</p>
+    <label class="discover-search">
+      <span class="visually-hidden">Rechercher par spécialité ou ville</span>
+      <input
+        type="search"
+        name="search"
+        [(ngModel)]="search"
+        placeholder="Mariage, portrait, ville..."
+      />
+    </label>
+    <nav class="category-filter" aria-label="Filtrer par spécialité">
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          class="category-chip"
+          [class.active]="selectedCategory === category"
+          [attr.aria-pressed]="selectedCategory === category"
+          (click)="selectedCategory = category"
+        >
+          {{ category }}
+        </button>
+      }
+    </nav>
+  </header>
+
+  <section class="photographer-grid" aria-label="Photographes">
+    @for (photographer of filteredPhotographers; track photographer.id) {
+      <article class="photographer-card">
+        <div class="photographer-cover" [style.backgroundColor]="photographer.color"></div>
+        <div class="photographer-meta">
+          <span
+            class="photographer-avatar"
+            [style.backgroundColor]="photographer.color"
+            aria-hidden="true"
+          ></span>
+          <div class="photographer-details">
+            <strong>{{ photographer.name }}</strong>
+            <span>{{ photographer.category }} · {{ photographer.city }}</span>
+          </div>
+          <span
+            class="photographer-favorites"
+            [attr.aria-label]="photographer.favorites + ' favoris'"
+            >♥ {{ photographer.favorites }}</span
+          >
+        </div>
+      </article>
+    } @empty {
+      <p class="discover-empty">Aucun photographe ne correspond à votre recherche.</p>
+    }
+  </section>
+</main>

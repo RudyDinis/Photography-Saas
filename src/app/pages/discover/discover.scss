@@ -1,0 +1,163 @@
+:host {
+  display: block;
+}
+
+.discover-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 46px 40px 32px;
+  box-sizing: border-box;
+}
+
+.discover-heading {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.discover-heading h1 {
+  margin: 0;
+  color: #1c1917;
+  font-size: 38px;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.discover-heading > p {
+  margin: 12px 0 24px;
+  color: #777168;
+  font-size: 16px;
+}
+
+.discover-search {
+  display: block;
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+
+.discover-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #d9d0c7;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.category-chip {
+  min-height: 34px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 99px;
+  background: #eee9e2;
+  color: #625d58;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.category-chip.active {
+  background: #b9411c;
+  color: #fff;
+}
+
+.photographer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.photographer-card {
+  padding: 12px;
+  border: 1px solid #e6ddd4;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.photographer-cover {
+  width: 100%;
+  aspect-ratio: 1.06 / 1;
+  border-radius: 9px;
+}
+
+.photographer-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.photographer-avatar {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.photographer-details {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.photographer-details strong {
+  font-size: 14px;
+}
+
+.photographer-details span,
+.photographer-favorites {
+  color: #6d6761;
+  font-size: 13px;
+}
+
+.photographer-favorites {
+  white-space: nowrap;
+}
+
+.discover-empty {
+  grid-column: 1 / -1;
+  color: #6d6761;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 900px) {
+  .photographer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .discover-page {
+    padding: 32px 20px;
+  }
+
+  .discover-heading h1 {
+    font-size: 30px;
+  }
+
+  .photographer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "stats": {
+    "monthlyRevenue": 3480,
+    "revenueChangePercent": 12,
+    "toCollect": 1250,
+    "pendingQuotes": 3,
+    "activeGalleries": 7,
+    "galleriesExpiring": 2,
+    "paidThisMonth": 3480,
+    "invoicesOverdue": 420
+  },
+  "analytics": {
+    "periods": {
+      "7": {
+        "galleryVisits": 296,
+        "galleryVisitsChange": 8,
+        "downloads": 104,
+        "downloadsChange": 5,
+        "favorites": 137,
+        "favoriteGalleryCount": 5,
+        "storefrontVisits": 48,
+        "storefrontVisitsChange": 16,
+        "visitsByDay": [18, 24, 21, 33, 28, 39, 35]
+      },
+      "30": {
+        "galleryVisits": 1284,
+        "galleryVisitsChange": 18,
+        "downloads": 436,
+        "downloadsChange": 9,
+        "favorites": 612,
+        "favoriteGalleryCount": 9,
+        "storefrontVisits": 208,
+        "storefrontVisitsChange": 42,
+        "visitsByDay": [24, 31, 27, 44, 39, 55, 48, 62, 53, 70, 64, 76]
+      },
+      "90": {
+        "galleryVisits": 3560,
+        "galleryVisitsChange": 24,
+        "downloads": 1294,
+        "downloadsChange": 14,
+        "favorites": 1734,
+        "favoriteGalleryCount": 14,
+        "storefrontVisits": 594,
+        "storefrontVisitsChange": 37,
+        "visitsByDay": [30, 42, 37, 58, 52, 69, 61, 77, 70, 88, 82, 101]
+      }
+    },
+    "topGalleries": [
+      { "name": "Mariage Sarah", "views": 210 },
+      { "name": "Camille et Julien", "views": 120 },
+      { "name": "Studio Nova", "views": 38 },
+      { "name": "Famille Dupont", "views": 24 }
+    ]
+  },
+  "tasks": [
+    {
+      "label": "Relancer la facture F-2026-018",
+      "action": "Relancer",
+      "url": "/dashboard/invoices"
+    },
+    {
+      "label": "Devis mariage Camille, envoyé il y a 5 jours",
+      "status": "Non signé",
+      "statusType": "amber"
+    },
+    {
+      "label": "Galerie Dupont expire dans 7 jours",
+      "action": "Prolonger",
+      "url": "/dashboard/galleries/famille-dupont"
+    },
+    {
+      "label": "Sélection de Julien reçue (30 photos)",
+      "status": "Nouveau",
+      "statusType": "green"
+    }
+  ],
+  "clients": [
+    {
+      "id": "client-camille",
+      "name": "Camille Dupont",
+      "email": "camille@mail.fr",
+      "projects": 2,
+      "billed": 2400
+    },
+    {
+      "id": "client-nova",
+      "name": "Studio Nova",
+      "email": "contact@nova.fr",
+      "projects": 4,
+      "billed": 5120
+    },
+    {
+      "id": "client-julien",
+      "name": "Julien Moreau",
+      "email": "julien@mail.fr",
+      "projects": 1,
+      "billed": 850
+    },
+    {
+      "id": "client-lepic",
+      "name": "Agence Lepic",
+      "email": "hello@lepic.fr",
+      "projects": 6,
+      "billed": 7300
+    },
+    {
+      "id": "client-famille",
+      "name": "Famille Dupont",
+      "email": "dupont@mail.fr",
+      "projects": 1,
+      "billed": 420
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-mariage",
+      "name": "Mariage Camille et Julien",
+      "client": "Camille Dupont",
+      "status": "Devis envoyé",
+      "date": "12 déc. 2026",
+      "amount": 2400
+    },
+    {
+      "id": "project-famille",
+      "name": "Portrait famille Dupont",
+      "client": "Famille Dupont",
+      "status": "Livré",
+      "date": "04 déc. 2026",
+      "amount": 420
+    },
+    {
+      "id": "project-corporate",
+      "name": "Corporate Studio Nova",
+      "client": "Studio Nova",
+      "status": "Facturé",
+      "date": "28 nov. 2026",
+      "amount": 1250
+    },
+    {
+      "id": "project-immobilier",
+      "name": "Immobilier Rue Lepic",
+      "client": "Agence Lepic",
+      "status": "Demande",
+      "date": "22 nov. 2026",
+      "amount": 600
+    }
+  ],
+  "galleries": [
+    {
+      "id": "camille-julien",
+      "name": "Camille et Julien",
+      "photoCount": 284,
+      "views": 120,
+      "status": "Active",
+      "color": "#c9a98e",
+      "password": "",
+      "expirationMonths": 12,
+      "favoriteLimit": 30,
+      "downloadAllowed": true,
+      "category": "Mariage",
+      "favorites": 86,
+      "showInShowcase": true
+    },
+    {
+      "id": "famille-dupont",
+      "name": "Famille Dupont",
+      "photoCount": 96,
+      "expiresInDays": 7,
+      "status": "Expire bientôt",
+      "color": "#8c9b8e",
+      "category": "Famille",
+      "favorites": 24,
+      "showInShowcase": false
+    },
+    {
+      "id": "studio-nova",
+      "name": "Studio Nova",
+      "photoCount": 152,
+      "views": 38,
+      "status": "Active",
+      "color": "#7c8e9a",
+      "category": "Corporate",
+      "favorites": 54,
+      "showInShowcase": false
+    },
+    {
+      "id": "portrait-lea",
+      "name": "Portrait Léa",
+      "photoCount": 40,
+      "status": "Brouillon",
+      "color": "#d9c5a9",
+      "category": "Portrait",
+      "favorites": 31,
+      "showInShowcase": true
+    },
+    {
+      "id": "mariage-sarah",
+      "name": "Mariage Sarah",
+      "photoCount": 512,
+      "views": 210,
+      "status": "Active",
+      "color": "#a98162",
+      "category": "Mariage",
+      "favorites": 142,
+      "showInShowcase": true
+    },
+    {
+      "id": "immobilier-lepic",
+      "name": "Immobilier Lepic",
+      "photoCount": 30,
+      "status": "Expirée",
+      "color": "#c8cfc4",
+      "category": "Immobilier",
+      "favorites": 23,
+      "showInShowcase": false
+    }
+  ],
+  "quotes": [
+    {
+      "id": "quote-014",
+      "number": "D-014",
+      "client": "Camille Dupont",
+      "amount": 2400,
+      "date": "12 nov.",
+      "status": "Accepté"
+    },
+    {
+      "id": "quote-015",
+      "number": "D-015",
+      "client": "Studio Nova",
+      "amount": 1800,
+      "date": "18 nov.",
+      "status": "Envoyé"
+    },
+    {
+      "id": "quote-016",
+      "number": "D-016",
+      "client": "Julien Moreau",
+      "amount": 850,
+      "date": "20 nov.",
+      "status": "Brouillon"
+    },
+    {
+      "id": "quote-013",
+      "number": "D-013",
+      "client": "Agence Lepic",
+      "amount": 600,
+      "date": "02 nov.",
+      "status": "Refusé"
+    },
+    {
+      "id": "quote-012",
+      "number": "D-012",
+      "client": "Famille Dupont",
+      "amount": 420,
+      "date": "25 oct.",
+      "status": "Expiré"
+    }
+  ],
+  "quoteLines": [
+    { "name": "Mariage, journée complète", "quantity": 1, "price": 2000 },
+    { "name": "Album photo 30×30", "quantity": 1, "price": 400 },
+    { "name": "Galerie en ligne, 12 mois", "quantity": 1, "price": 0 }
+  ],
+  "invoices": [
+    {
+      "id": "invoice-018",
+      "number": "F-018",
+      "client": "Famille Dupont",
+      "amount": 420,
+      "due": "01 nov.",
+      "status": "En retard"
+    },
+    {
+      "id": "invoice-019",
+      "number": "F-019",
+      "client": "Studio Nova",
+      "amount": 1250,
+      "due": "05 déc.",
+      "status": "Envoyée"
+    },
+    {
+      "id": "invoice-017",
+      "number": "F-017",
+      "client": "Camille Dupont",
+      "amount": 720,
+      "due": "20 nov.",
+      "status": "Payée"
+    },
+    {
+      "id": "invoice-016",
+      "number": "F-016",
+      "client": "Agence Lepic",
+      "amount": 600,
+      "due": "10 nov.",
+      "status": "Payée"
+    }
+  ],
+  "businessSettings": {
+    "businessName": "Léa Martin Photographie",
+    "siret": "",
+    "address": "",
+    "vat": "Non applicable (art. 293 B)",
+    "iban": "",
+    "lateFees": "3 fois le taux légal"
+  },
+  "showcaseProfile": {
+    "displayName": "Léa Martin",
+    "speciality": "Mariage, portrait",
+    "city": "Paris",
+    "bio": "",
+    "acceptsQuoteRequests": true
+  },
+  "storage": {
+    "usedGb": 42,
+    "includedGb": 100,
+    "extraPackages": 0,
+    "packageSizeGb": 100,
+    "packageMonthlyPrice": 5,
+    "largestGalleries": [
+      { "name": "Mariage Sarah", "sizeGb": 18 },
+      { "name": "Camille et Julien", "sizeGb": 12 },
+      { "name": "Studio Nova", "sizeGb": 6 },
+      { "name": "Autres galeries", "sizeGb": 6 }
+    ]
+  }
+}

@@ -1,10 +1,12 @@
 /* You can add global styles to this file, and also import other style files */
+@use './app/pages/dashboard/dashboard-ui.scss';
+
 body {
-    margin: 0;
-    font-family: Inter, sans-serif;
-    color: #1c1917;
-    min-height: 100vh;
-    background-color: #faf8f5;
+  margin: 0;
+  font-family: Inter, sans-serif;
+  color: #1c1917;
+  min-height: 100vh;
+  background-color: #faf8f5;
 }
 
 .container {
