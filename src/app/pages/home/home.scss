@@ -1,3 +1,238 @@
-body {
+:host {
+    display: block;
+}
+
+.home {
+    max-width: 1200px;
+    min-height: calc(100vh - 89px);
+    margin: 0 auto;
+    padding: 32px 40px 40px;
+    box-sizing: border-box;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 520px;
+    gap: 36px;
+    align-items: start;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    color: #8a8178;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.hero-copy h1 {
     margin: 0;
+    color: #1d1a18;
+    font-size: clamp(42px, 5vw, 54px);
+    line-height: .98;
+    letter-spacing: -.035em;
+}
+
+.description {
+    max-width: 470px;
+    margin: 18px 0 18px;
+    color: #57534e;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 16px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.primary-button {
+    background: #b4401a;
+    color: #fff;
+    transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+.primary-button:hover {
+    background: #9a3515;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(180, 64, 26, .28);
+}
+
+.primary-button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.secondary-button {
+    border: 1px solid #ddd4c8;
+    background: #fff;
+    color: #38332f;
+}
+
+.secondary-button:hover {
+    background: #f1ece4;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px #e8e6e3;
+}
+
+.secondary-button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.gallery-preview {
+    margin: 0;
+    padding: 14px 16px 12px;
+    border: 1px solid #ebe6df;
+    border-radius: 8px;
+    background: #f1ece4;
+    box-shadow: 0 1px 2px rgba(28, 25, 23, .04);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.photo {
+    aspect-ratio: 5 / 4;
+    border-radius: 6px;
+}
+
+.photo-peach { background: #e8a775; }
+.photo-sage { background: #aeb69f; }
+.photo-cream { background: #e8dfcc; }
+.photo-brown { background: #a78d71; }
+.photo-blue { background: #d7e3e6; }
+.photo-gray { background: #adb4b4; }
+
+.gallery-preview p {
+    margin: 10px 0 0;
+    color: #777168;
+    font-size: 11px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 58px;
+}
+
+.features article,
+.plans article {
+    min-height: 92px;
+    padding: 18px 16px 14px;
+    border: 1px solid #ebe6df;
+    border-radius: 10px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.features h2 {
+    margin: 0 0 12px;
+    font-size: 13px;
+}
+
+.features p {
+    margin: 0;
+    color: #777168;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.pricing-preview {
+    margin-top: 38px;
+}
+
+.pricing-preview > h2 {
+    margin: 0 0 16px;
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: -.02em;
+}
+
+.plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.plans article {
+    min-height: 104px;
+}
+
+.plans article.featured {
+    border: 1.5px solid #c75a32;
+}
+
+.plans h3 {
+    margin: 0 0 7px;
+    font-size: 13px;
+}
+
+.plans .price {
+    margin: 0 0 5px;
+    color: #1c1917;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.plans .price span {
+    font-size: 25px;
+}
+
+.plans .price small {
+    margin-left: 2px;
+    font-size: 10px;
+}
+
+.plans article > p:last-child {
+    margin: 0;
+    color: #777168;
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-preview {
+        max-width: 600px;
+    }
+}
+
+@media (max-width: 680px) {
+    .home {
+        padding: 24px 20px 32px;
+    }
+
+    .hero-copy h1 {
+        font-size: 42px;
+    }
+
+    .features,
+    .plans {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        margin-top: 36px;
+    }
 }

@@ -1,3 +1,54 @@
 <app-header/>
 
-<p>faq works!</p>
+<main class="faq-page">
+    <section class="faq-heading">
+        <h1>Questions fréquentes</h1>
+        <p>Une question ? La réponse est probablement ici.</p>
+    </section>
+
+    <label class="search-box">
+        <span class="sr-only">Rechercher une question</span>
+        <input
+            type="search"
+            placeholder="Rechercher une question"
+            [value]="searchQuery()"
+            (input)="onSearch($event)"
+        >
+    </label>
+
+    <div class="faq-layout">
+        <aside class="categories" aria-label="Catégories">
+            @for (category of categories; track category) {
+                <button
+                    type="button"
+                    [class.active]="activeCategory() === category"
+                    (click)="selectCategory(category)"
+                >
+                    {{category}}
+                </button>
+            }
+        </aside>
+
+        <section class="questions" aria-live="polite">
+            @for (item of filteredQuestions(); track item.question) {
+                <article class="question" [class.open]="openQuestion() === item.question">
+                    <button
+                        type="button"
+                        [attr.aria-expanded]="openQuestion() === item.question"
+                        (click)="toggleQuestion(item.question)"
+                    >
+                        <span>{{item.question}}</span>
+                        <span class="toggle-icon" aria-hidden="true">
+                            {{openQuestion() === item.question ? '−' : '+'}}
+                        </span>
+                    </button>
+                    @if (openQuestion() === item.question) {
+                        <div class="answer">{{item.answer}}</div>
+                    }
+                </article>
+            } @empty {
+                <p class="no-results">Aucune question ne correspond à votre recherche.</p>
+            }
+        </section>
+    </div>
+</main>

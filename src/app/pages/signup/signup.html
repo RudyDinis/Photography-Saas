@@ -1,1 +1,66 @@
-<p>inscription works!</p>
+<main class="auth-shell">
+    <aside class="visual-side">
+        <a class="brand" routerLink="/">[NOM]</a>
+
+        <div class="benefits">
+            <h1>Livrez, facturez, soyez payé. Dès aujourd’hui.</h1>
+            <ul>
+                <li>
+                    <strong>Prêt en 10 minutes</strong>
+                    <span>Créez votre première galerie ou votre premier devis tout de suite.</span>
+                </li>
+                <li>
+                    <strong>Sans carte bancaire</strong>
+                    <span>Le plan gratuit vous laisse tester à votre rythme.</span>
+                </li>
+                <li>
+                    <strong>Pensé pour le droit français</strong>
+                    <span>Mentions légales, numérotation continue, RGPD.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="photo-swatches" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </div>
+    </aside>
+
+    <section class="form-side">
+        <p class="top-prompt">Déjà un compte ? <a routerLink="/login">Se connecter</a></p>
+
+        <div class="signup-content">
+            <h2>Créer mon compte</h2>
+            <p class="intro">Essai gratuit, sans carte bancaire.</p>
+
+            <button class="google-button" type="button">Continuer avec Google</button>
+            <div class="separator"><span>ou avec votre email</span></div>
+
+            <form (submit)="$event.preventDefault()">
+                <div class="name-fields">
+                    <div>
+                        <label for="signup-first-name">Prénom</label>
+                        <input id="signup-first-name" name="firstName" type="text" autocomplete="given-name" placeholder="Léa" required>
+                    </div>
+                    <div>
+                        <label for="signup-last-name">Nom</label>
+                        <input id="signup-last-name" name="lastName" type="text" autocomplete="family-name" placeholder="Martin" required>
+                    </div>
+                </div>
+
+                <label for="signup-email">Email</label>
+                <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required>
+
+                <label for="signup-password">Mot de passe</label>
+                <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8" required>
+                <span class="password-hint">8 caractères minimum</span>
+
+                <label class="terms">
+                    <input type="checkbox" required>
+                    <span>J’accepte les <a href="#cgu">CGU</a> et la <a href="#confidentialite">politique de confidentialité</a>.</span>
+                </label>
+
+                <button class="submit-button" type="submit">Créer mon compte</button>
+            </form>
+        </div>
+    </section>
+</main>

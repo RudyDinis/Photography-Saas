@@ -1,2 +1,66 @@
-<app-header/>
-<p>home works!</p>
+<app-header />
+
+<main class="home">
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">Pour photographes</p>
+            <h1>Montrez, livrez,<br>faites-vous payer.<br>Au même endroit.</h1>
+            <p class="description">
+                Galeries clients, devis, factures et contrats, adaptés au droit français.
+                Sans carte bancaire pour essayer.
+            </p>
+            <div class="hero-actions">
+                <a class="primary-button" routerLink="/signup">Créer mon compte</a>
+                <a class="secondary-button" href="#features">Voir la démo</a>
+            </div>
+        </div>
+
+        <div class="gallery-preview" aria-label="Aperçu d'une galerie client">
+            <div class="gallery-grid">
+                <div class="photo photo-peach"></div>
+                <div class="photo photo-sage"></div>
+                <div class="photo photo-cream"></div>
+                <div class="photo photo-brown"></div>
+                <div class="photo photo-blue"></div>
+                <div class="photo photo-gray"></div>
+            </div>
+            <p>Galerie Camille &amp; Julien</p>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <article>
+            <h2>Galeries privées</h2>
+            <p>Upload direct, mot de passe, expiration, favoris du client.</p>
+        </article>
+        <article>
+            <h2>Devis &amp; factures</h2>
+            <p>Acceptation en ligne, numérotation continue, export CSV.</p>
+        </article>
+        <article>
+            <h2>Contrats</h2>
+            <p>Cession de droits et droit à l'image, signature en ligne.</p>
+        </article>
+    </section>
+
+    <section class="pricing-preview">
+        <h2>Un abonnement, stockage inclus</h2>
+        <div class="plans">
+            <article>
+                <h3>Gratuit</h3>
+                <p class="price">0 €</p>
+                <p>3 Go · 2 galeries</p>
+            </article>
+            <article class="featured">
+                <h3>Pro</h3>
+                <p class="price"><span>[PRIX]</span> €<small>/mois</small></p>
+                <p>100 Go · illimité</p>
+            </article>
+            <article>
+                <h3>Studio</h3>
+                <p class="price"><span>[PRIX]</span> €<small>/mois</small></p>
+                <p>500 Go · domaine perso</p>
+            </article>
+        </div>
+    </section>
+</main>

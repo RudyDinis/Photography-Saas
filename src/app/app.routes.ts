@@ -28,4 +28,31 @@ export const routes: Routes = [
             )
         },
     },
+    {
+        path: 'features',
+        pathMatch: "full",
+        loadComponent: () => {
+            return import('./pages/features/features').then(
+                (m) => m.Features
+            )
+        },
+    },
+    {
+        path: 'login',
+        pathMatch: "full",
+        loadComponent: () => {
+            return import('./pages/login/login').then(
+                (m) => m.Login
+            )
+        },
+    },
+    {
+        path: 'signup',
+        pathMatch: "full",
+        loadComponent: () => {
+            return import('./pages/signup/signup').then(
+                (m) => m.Signup
+            )
+        },
+    },
 ];

@@ -1,2 +1,56 @@
-<app-header/>
-<p>tarifs works!</p>
+<app-header />
+
+<main class="pricing-page">
+    <section class="pricing-heading">
+        <h1>Un abonnement simple, sans commission</h1>
+        <p>Stockage inclus. Pas de frais cachés. Résiliable en un clic.</p>
+    </section>
+
+    <div class="billing-toggle" role="group" aria-label="Période de facturation">
+        <button class="active" type="button">Mensuel</button>
+        <button type="button">Annuel · 2 mois offerts</button>
+    </div>
+
+    <section class="plans" aria-label="Abonnements">
+        <article class="plan">
+            <h2>Gratuit</h2>
+            <p class="price">0 €</p>
+            <p class="plan-description">Pour tester sans carte bancaire</p>
+            <a class="plan-button" routerLink="/signup">Commencer</a>
+            <ul>
+                <li>3 Go de stockage</li>
+                <li>2 galeries actives</li>
+                <li>5 clients</li>
+                <li>3 devis et factures par mois</li>
+            </ul>
+        </article>
+
+        <article class="plan featured">
+            <span class="popular">Le plus choisi</span>
+            <h2>Pro</h2>
+            <p class="price"><span>[PRIX]</span> €<small>/mois</small></p>
+            <p class="plan-description">Pour les photographes indépendants</p>
+            <a class="plan-button" routerLink="/signup">Commencer</a>
+            <ul>
+                <li>100 Go de stockage</li>
+                <li>Galeries et clients illimités</li>
+                <li>Devis et factures illimités</li>
+                <li>Logo et couleurs</li>
+                <li>Support par email</li>
+            </ul>
+        </article>
+
+        <article class="plan">
+            <h2>Studio</h2>
+            <p class="price"><span>[PRIX]</span> €<small>/mois</small></p>
+            <p class="plan-description">Pour les gros volumes</p>
+            <a class="plan-button" routerLink="/signup">Commencer</a>
+            <ul>
+                <li>500 Go de stockage</li>
+                <li>Tout le plan Pro</li>
+                <li>Domaine personnalisé</li>
+                <li>Support prioritaire</li>
+            </ul>
+        </article>
+    </section>
+</main>

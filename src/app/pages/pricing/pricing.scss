@@ -1,0 +1,252 @@
+:host {
+    display: block;
+}
+
+.pricing-page {
+    max-width: 1200px;
+    min-height: calc(100vh - 89px);
+    margin: 0 auto;
+    padding: 38px 40px 40px;
+    box-sizing: border-box;
+}
+
+.pricing-heading {
+    text-align: center;
+}
+
+.pricing-heading h1 {
+    margin: 0;
+    color: #1c1917;
+    font-size: 38px;
+    line-height: 1.15;
+    letter-spacing: -.035em;
+}
+
+.pricing-heading p {
+    margin: 12px 0 0;
+    color: #777168;
+    font-size: 14px;
+}
+
+.billing-toggle {
+    display: flex;
+    width: fit-content;
+    margin: 30px auto 28px;
+    padding: 3px;
+    border-radius: 9px;
+    background: #eeeae3;
+}
+
+.billing-toggle button {
+    min-height: 34px;
+    border: 0;
+    border-radius: 7px;
+    padding: 0 15px;
+    background: transparent;
+    color: #777168;
+    font: 600 12px Inter, sans-serif;
+    cursor: pointer;
+}
+
+.billing-toggle button.active {
+    background: #fff;
+    color: #3f3a35;
+    box-shadow: 0 1px 3px rgba(28, 25, 23, .08);
+}
+
+.plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+.plan {
+    position: relative;
+    min-height: 274px;
+    padding: 24px 16px 18px;
+    border: 1px solid #ebe6df;
+    border-radius: 9px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.plan.featured {
+    border: 1.5px solid #c75a32;
+}
+
+.plan h2 {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.price {
+    margin: 0 0 12px;
+    color: #1c1917;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.price span {
+    font-size: 29px;
+}
+
+.price small {
+    margin-left: 2px;
+    font-size: 10px;
+}
+
+.plan-description {
+    min-height: 17px;
+    margin: 0 0 14px;
+    color: #777168;
+    font-size: 12px;
+}
+
+.popular {
+    position: absolute;
+    top: -13px;
+    left: 12px;
+    min-height: 20px;
+    padding: 3px 10px 0;
+    border-radius: 7px;
+    background: #b4401a;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    box-sizing: border-box;
+}
+
+.plan-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 36px;
+    border: 1px solid #ddd6cc;
+    border-radius: 7px;
+    background: #fff;
+    color: #38332f;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+
+}
+
+.plan-button:hover {
+    background: #f1ece4;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px #e8e6e3;
+}
+
+.plan-button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.featured .plan-button {
+    border-color: #b4401a;
+    background: #b4401a;
+    color: #fff;
+}
+
+.featured .plan-button:hover {
+    background: #9a3515;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(180, 64, 26, .28);
+}
+
+.featured .plan-button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.plan ul {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.plan li {
+    position: relative;
+    padding-left: 15px;
+    color: #57534e;
+    font-size: 12px;
+}
+
+.plan li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #d95d32;
+    font-weight: 800;
+}
+
+.founder-offer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 62px;
+    margin-top: 38px;
+    padding: 10px 16px;
+    border: 1px solid #ebe6df;
+    border-radius: 9px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.founder-offer h2 {
+    margin: 0 0 4px;
+    font-size: 14px;
+}
+
+.founder-offer p {
+    margin: 0;
+    color: #777168;
+    font-size: 12px;
+}
+
+.founder-offer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 16px;
+    border-radius: 7px;
+    background: #b4401a;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+@media (max-width: 900px) {
+    .plans {
+        grid-template-columns: 1fr;
+    }
+
+    .plan {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 680px) {
+    .pricing-page {
+        padding: 28px 20px 32px;
+    }
+
+    .pricing-heading h1 {
+        font-size: 32px;
+    }
+
+    .founder-offer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+}
